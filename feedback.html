@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feedback — Your Opinion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo"><a href="index.html">Less is more</a></div>
+    <nav>
+      <ul>
+                 <li><a class="list" href="index.html">home</a></li>
+                <li><a  class="list"  href="about.html">about</a></li>
+                <li><a  class="list" href="hobbies.html">hobbies</a></li>
+                <li><a  class="list" href="favorites.html">favorites</a></li>
+                <li><a class="list active" href="feedback.html">feedback</a></li>
+            </ul>
+    </nav>
+  </header>
+
+  <main class="feedback" role="main">
+    <h1>Your Opinion might Matters!</h1>
+   
+    <p>If you’ve visited my website, congratulations — you made it this far. I'd love to hear what you think:<br>
+       Was it interesting? Was it funny? Did you smile at least once? Be honest — I can handle it (probably).</p>
+
+    <form id="feedbackForm" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required>
+
+       <label for="Reason">Reason</label>
+      <select id="Reason" name="Reason">
+        <option value="">choose your reson of feedbacking</option>
+        <option value="professional">Professional</option>
+        <option value="Acedemic">Acedemic</option>
+<option value="Friendly">Friendly</option>
+      </select>
+
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+
+
+      <label for="opinion">Opinion</label>
+      <textarea id="opinion" name="opinion" placeholder="Tell me what you liked or what could be better..." required></textarea>
+
+
+     
+
+      <button type="submit">Send feedback</button>
+      <p id="status" class="thanks" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const opinion = form.opinion.value.trim();
+      if(!name || !email || !opinion){
+        status.textContent = 'Please complete all fields.';
+        return;
+      }
+      form.reset();
+      status.textContent = 'Thanks — your opinion was received.';
+    });
+  </script>
+
+  <footer>    
+    <p> © 2025 Nahom Shwarega| Personal Website</p>
+</footer>
+
+</body>
+</html>
